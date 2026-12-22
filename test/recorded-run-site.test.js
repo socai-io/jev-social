@@ -32,7 +32,7 @@ test("the public replay is explicit about being recorded and non-live", () => {
   assert.doesNotMatch(page, /@[a-z\d._]+/i);
   assert.doesNotMatch(page, /\/Users\/|[A-Z]:\\\\/i);
   assert.doesNotMatch(page, /\b(?:github\.com\/)?socai-io\/socai\b/i);
-  assert.doesNotMatch(page, /\b(?:www\.)?socai\.io\b/i);
+  assert.doesNotMatch(page.replaceAll("https://jev.socai.io/", ""), /\b(?:www\.)?socai\.io\b/i);
   assert.doesNotMatch(
     page,
     /Aman Sanger|Maor Shlomo|Mira Murati|Thomas Guthrie|Cursor|Anysphere|Base44|Thinking Machines|Runwise|TechCrunch|Wall Street Journal/i,
@@ -98,14 +98,14 @@ test("the public site exposes and deploys the recorded run", () => {
   assert.match(landing, /href=["']\.\/recorded-run\/["']/i);
   assert.match(
     readme,
-    /\[Watch the recorded run\]\(https:\/\/socai-io\.github\.io\/jev-social\/recorded-run\/\)/,
+    /\[Watch the recorded run\]\(https:\/\/jev\.socai\.io\/recorded-run\/\)/,
   );
-  assert.match(sitemap, /https:\/\/socai-io\.github\.io\/jev-social\/recorded-run\//);
+  assert.match(sitemap, /https:\/\/jev\.socai\.io\/recorded-run\//);
   assert.match(
     sitemap,
-    /<loc>https:\/\/socai-io\.github\.io\/jev-social\/<\/loc>\s*<lastmod>2026-09-29<\/lastmod>/,
+    /<loc>https:\/\/jev\.socai\.io\/<\/loc>\s*<lastmod>2026-09-29<\/lastmod>/,
   );
-  assert.match(llms, /Recorded run replay:\s*https:\/\/socai-io\.github\.io\/jev-social\/recorded-run\//i);
+  assert.match(llms, /Recorded run replay:\s*https:\/\/jev\.socai\.io\/recorded-run\//i);
   assert.match(workflow, /mkdir -p[^\n]*_site\/recorded-run/);
   assert.match(
     workflow,

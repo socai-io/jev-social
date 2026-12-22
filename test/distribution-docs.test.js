@@ -356,10 +356,34 @@ test("the README distinguishes an ecosystem catalog copy from a related workflow
   assert.doesNotMatch(ecosystem, /\b(?:accepted|official partner|endorsed by|partnership)\b/i);
 });
 
+test("public pages use the Jev Social domain at the site root", async () => {
+  const origin = "https://jev.socai.io/";
+  assert.equal(packageJson.homepage, origin);
+  const sitemap = await readFile(new URL("../site/sitemap.xml", import.meta.url), "utf8");
+  const robots = await readFile(new URL("../site/robots.txt", import.meta.url), "utf8");
+  assert.ok(robots.includes("Sitemap: " + origin + "sitemap.xml"));
+  const home = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+  const shareLinks = [...home.matchAll(/href="([^"]+[?&](?:amp;)?(?:url|u)=https%3A[^"]*)"/g)];
+  assert.equal(shareLinks.length, 4);
+  for (const [, link] of shareLinks) {
+    const params = new URL(link.replaceAll("&amp;", "&")).searchParams;
+    assert.equal(params.get("url") ?? params.get("u"), origin);
+  }
+  const paths = ["", "local-system-one/", "social-research/", "privacy/", "recorded-run/"];
+  for (const path of paths) {
+    const page = await readFile(new URL("../site/" + path + "index.html", import.meta.url), "utf8");
+    const url = origin + path;
+    assert.ok(sitemap.includes("<loc>" + url + "</loc>"), url);
+    assert.ok(page.includes('rel="canonical" href="' + url + '"'), url);
+    assert.ok(page.includes('property="og:url" content="' + url + '"'), url);
+    assert.ok(page.includes('property="og:image" content="' + origin + 'assets/social-preview.jpg"'), url);
+  }
+});
+
 test("the local UI keeps project links scoped to Jev Social", async () => {
   const landing = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
 
-  assert.match(landing, /https:\/\/socai-io\.github\.io\/jev-social\/social-research\//);
+  assert.match(landing, /https:\/\/jev\.socai\.io\/social-research\//);
   assert.match(landing, /https:\/\/github\.com\/socai-io\/jev-social/);
   assert.doesNotMatch(landing, /https:\/\/(?:www\.)?socai\.io/);
   assert.doesNotMatch(landing, /github\.com\/socai-io\/socai(?:\.git)?(?=$|[\s/?#)"'<])/i);
@@ -418,7 +442,7 @@ test("the social research guide is shipped with exact platform and safety bounda
   const faq = graph.find((entry) => entry["@type"] === "FAQPage");
   assert.equal(
     article?.url,
-    "https://socai-io.github.io/jev-social/social-research/",
+    "https://jev.socai.io/social-research/",
   );
   assert.equal(article?.headline, "Open-source social media research with Jev Social");
   assert.equal(
@@ -481,8 +505,8 @@ test("the social research guide is shipped with exact platform and safety bounda
   assert.doesNotMatch(guide, /github\.com\/socai-io\/socai/);
   assert.doesNotMatch(llms, /github\.com\/socai-io\/socai/);
   assertNoAffirmativeOfflineClaim(guide);
-  assert.match(sitemap, /https:\/\/socai-io\.github\.io\/jev-social\/social-research\//);
-  assert.match(llms, /https:\/\/socai-io\.github\.io\/jev-social\/social-research\//);
+  assert.match(sitemap, /https:\/\/jev\.socai\.io\/social-research\//);
+  assert.match(llms, /https:\/\/jev\.socai\.io\/social-research\//);
   assert.match(workflow, /mkdir -p _site\/assets\/platforms _site\/local-system-one _site\/social-research _site\/privacy/);
   assert.match(
     workflow,
@@ -510,7 +534,7 @@ test("the privacy guide publishes the exact provider and retention boundaries", 
   assert.ok(Array.isArray(graph));
   const article = graph.find((entry) => entry["@type"] === "TechArticle");
   const faq = graph.find((entry) => entry["@type"] === "FAQPage");
-  assert.equal(article?.url, "https://socai-io.github.io/jev-social/privacy/");
+  assert.equal(article?.url, "https://jev.socai.io/privacy/");
   assert.equal(article?.headline, "Jev Social privacy and data flow");
   assert.equal(article?.about?.["@type"], "SoftwareSourceCode");
   assert.equal(article?.about?.codeRepository, "https://github.com/socai-io/jev-social");
@@ -549,8 +573,8 @@ test("the privacy guide publishes the exact provider and retention boundaries", 
   assertNoAffirmativeOfflineClaim(guide);
   assert.doesNotMatch(guide, /github\.com\/socai-io\/socai(?:\.git)?(?=$|[\s/?#)"'<])/i);
   assert.doesNotMatch(guide, /https:\/\/(?:www\.)?socai\.io/);
-  assert.match(sitemap, /https:\/\/socai-io\.github\.io\/jev-social\/privacy\//);
-  assert.match(llms, /Privacy and data flow guide: https:\/\/socai-io\.github\.io\/jev-social\/privacy\//);
+  assert.match(sitemap, /https:\/\/jev\.socai\.io\/privacy\//);
+  assert.match(llms, /Privacy and data flow guide: https:\/\/jev\.socai\.io\/privacy\//);
   assert.match(workflow, /mkdir -p _site\/assets\/platforms _site\/local-system-one _site\/social-research _site\/privacy/);
   assert.match(workflow, /cp site\/privacy\/index\.html _site\/privacy\//);
   assert.match(styles, /\.section-label\s*\{[^}]*color:\s*#605a55;/s);
@@ -575,7 +599,7 @@ test("the local System One guide is shipped and keeps its local boundary honest"
   assert.equal(article["@type"], "TechArticle");
   assert.equal(
     article.url,
-    "https://socai-io.github.io/jev-social/local-system-one/",
+    "https://jev.socai.io/local-system-one/",
   );
 
   assert.match(guide, /http:\/\/127\.0\.0\.1:8009\/v1\/systemone/);
@@ -612,7 +636,7 @@ test("the local System One guide is shipped and keeps its local boundary honest"
     "the Simple Jev setup must pin the model revision",
   );
   assertNoAffirmativeOfflineClaim(guide);
-  assert.match(sitemap, /https:\/\/socai-io\.github\.io\/jev-social\/local-system-one\//);
+  assert.match(sitemap, /https:\/\/jev\.socai\.io\/local-system-one\//);
   assert.match(workflow, /mkdir -p _site\/assets\/platforms _site\/local-system-one/);
   assert.match(
     workflow,

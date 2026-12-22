@@ -49,9 +49,9 @@ test("the public Instagram example discloses provenance, privacy, and retention 
   assert.match(report, /SECURITY\.md/);
   assert.deepEqual(
     links.sort(),
-    ["../README.md#run-it", "../SECURITY.md", "https://socai-io.github.io/jev-social/"].sort(),
+    ["../README.md#run-it", "../SECURITY.md", "https://jev.socai.io/"].sort(),
   );
-  assert.deepEqual([...new Set(absoluteUrls)].sort(), ["https://socai-io.github.io/jev-social/"]);
+  assert.deepEqual([...new Set(absoluteUrls)].sort(), ["https://jev.socai.io/"]);
   assert.doesNotMatch(report, /<a\b/i);
   assert.doesNotMatch(report, /<https?:\/\//i);
   assert.doesNotMatch(report, /^\s*\[[^\]]+\]:\s+\S+/m);
@@ -63,7 +63,7 @@ test("the public Instagram example discloses provenance, privacy, and retention 
   );
   assert.doesNotMatch(report, /\b(?:18,000|250K|15-year-old)\b|\$(?:189K|80M|12B)/i);
   assert.doesNotMatch(report, /\b(?:github\.com\/)?socai-io\/socai\b/i);
-  assert.doesNotMatch(report, /\b(?:www\.)?socai\.io\b/i);
+  assert.doesNotMatch(report.replaceAll("https://jev.socai.io/", ""), /\b(?:www\.)?socai\.io\b/i);
   assert.match(readme, /Sanitized public copy; one opened post is separated from three discovery cards/);
   assert.doesNotMatch(readme, /Four source-linked records after two searches and one post-detail read/);
 });

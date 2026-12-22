@@ -14,7 +14,7 @@ version: 0.1.13
 date-released: 2026-09-29
 license: MIT
 repository-code: "https://github.com/socai-io/jev-social"
-url: "https://socai-io.github.io/jev-social/"
+url: "https://jev.socai.io/"
 keywords:
   - browser agent
   - OSINT

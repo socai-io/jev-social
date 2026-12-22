@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://socai-io.github.io/jev-social/sitemap.xml
+Sitemap: https://jev.socai.io/sitemap.xml

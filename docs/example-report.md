@@ -63,4 +63,4 @@ Jev Social applies no automatic cleanup schedule. This document does not prove t
 3. E03 — canonical source withheld; discovery card only
 4. E04 — canonical source withheld; discovery card only
 
-[Run Jev Social](../README.md#run-it) · [Open the live site](https://socai-io.github.io/jev-social/)
+[Run Jev Social](../README.md#run-it) · [Open the live site](https://jev.socai.io/)
