@@ -2,13 +2,13 @@
 
 > Open-source, local social research in which TypeSafe Jev chooses bounded operations and the socai CLI executes them in the user's real Chrome session.
 
-Canonical site: https://socai-io.github.io/jev-social/
+Canonical site: https://jev.socai.io/
 Source: https://github.com/socai-io/jev-social
 License: MIT
-Local System One guide: https://socai-io.github.io/jev-social/local-system-one/
-Social research workflow guide: https://socai-io.github.io/jev-social/social-research/
-Privacy and data flow guide: https://socai-io.github.io/jev-social/privacy/
-Recorded run replay: https://socai-io.github.io/jev-social/recorded-run/
+Local System One guide: https://jev.socai.io/local-system-one/
+Social research workflow guide: https://jev.socai.io/social-research/
+Privacy and data flow guide: https://jev.socai.io/privacy/
+Recorded run replay: https://jev.socai.io/recorded-run/
 
 ## What it does
 
@@ -67,7 +67,7 @@ npx github:socai-io/jev-social#v0.1.13 search "find emerging design creators on 
 
 The tagged v0.1.13 release uses OpenRouter by default. Set `JEV_SOCIAL_SYSTEM_ONE_URL` to the exact loopback `/v1/systemone` route and `JEV_SOCIAL_SYSTEM_ONE_MODEL` to the server's fixed model ID to switch decisions to local Kev or Simple Jev without an OpenRouter key. Only an exact loopback endpoint is accepted; OpenRouter credentials are not forwarded. Set `OPENROUTER_REPORT_MODEL=off` to keep report generation on the deterministic evidence path.
 
-Step-by-step local Kev and Simple Jev guide: https://socai-io.github.io/jev-social/local-system-one/
+Step-by-step local Kev and Simple Jev guide: https://jev.socai.io/local-system-one/
 Pinned Simple Jev compatibility matrix: https://github.com/socai-io/jev-social/blob/main/docs/simple-jev.md
 
 ## Install as an Agent Skill
@@ -116,8 +116,8 @@ No live benchmark results are published yet. After initialization, failed, parti
 ## Project links
 
 - README and setup: https://github.com/socai-io/jev-social#readme
-- Instagram, TikTok, and LinkedIn workflow guide: https://socai-io.github.io/jev-social/social-research/
-- Privacy and data flow: https://socai-io.github.io/jev-social/privacy/
+- Instagram, TikTok, and LinkedIn workflow guide: https://jev.socai.io/social-research/
+- Privacy and data flow: https://jev.socai.io/privacy/
 - Real evidence report: https://github.com/socai-io/jev-social/blob/main/docs/example-report.md
 - TikTok search and media evidence: https://github.com/socai-io/jev-social/blob/main/docs/tiktok-evidence.md
 - OSSDrop award and live listing: https://ossdrop.com/tool/jev-social
